@@ -1,0 +1,19 @@
+#SVG Preparation
+
+SVGs should be converted to JSX.
+
+Here is a good tool:
+https://svg2jsx.com/
+
+However, the first line references React, which is not what this project uses. So remove the line:
+```
+import React from "react";
+```
+And add in:
+```
+import dom, { Fragment } from "jsx-render";
+import JSXComponent from 'jsx-render/lib/JSXComponent'
+```
+
+## Why?
+Because Focus for Trello uses javascript to edit the trello board client side after it has been rendered. We don't have access to the underlying framework that it is built on. However, it's still nice to be able to write in JSX, so we use jsx-render to simulate this.
